@@ -1,0 +1,20 @@
+{
+    "name": "vasilis/vm-notes-manager",
+    "authors": [
+        {
+            "name": "Vasilis Manthos",
+            "email": "vmanthos@gmail.com"
+        }
+    ],
+    "require-dev": {
+        "squizlabs/php_codesniffer": "*",
+        "wp-coding-standards/wpcs": "*",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+        "phpcompatibility/php-compatibility": "^9.3"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}
