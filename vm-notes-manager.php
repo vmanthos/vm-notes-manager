@@ -17,13 +17,13 @@ defined( 'ABSPATH' ) || exit;
 
 // Define plugin constants.
 define( 'VM_NOTES_MANAGER_VERSION', '1.0.0' );
-define( 'VM_NOTES_FILE', __FILE__);
+define( 'VM_NOTES_MANAGER_FILE', __FILE__ );
 define( 'VM_NOTES_MANAGER_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VM_NOTES_MANAGER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'VM_NOTES_BASENAME', plugin_basename( __FILE__) );
+define( 'VM_NOTES_BASENAME', plugin_basename( __FILE__ ) );
 
 // Include the main plugin class.
-require_once VM_NOTES_MANAGER_PLUGIN_DIR . 'includes/Core/Plugin.php';
+require_once VM_NOTES_MANAGER_PLUGIN_DIR . 'includes/Core/class-plugin.php';
 
 // Initialize the plugin.
 $vm_notes_manager = \VM_Notes_Manager\Core\Plugin::get_instance();
