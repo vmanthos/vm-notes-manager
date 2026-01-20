@@ -13,3 +13,12 @@
 
 // If this file is called directly, abort.
 defined( 'ABSPATH' ) || exit;
+
+
+// Define plugin constants.
+define( 'VM_NOTES_MANAGER_VERSION', '1.0.0' );
+define( 'VM_NOTES_FILE', __FILE__);
+define( 'VM_NOTES_MANAGER_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'VM_NOTES_MANAGER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'VM_NOTES_BASENAME', plugin_basename( __FILE__) );
+
