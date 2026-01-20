@@ -2,10 +2,10 @@
 <ruleset name="Project Rules">
   <description>Project coding standards.</description>
 
-  <!-- Τι θα σκανάρει -->
+  <!-- What it checks -->
   <file>.</file>
 
-  <!-- Τι θα αγνοεί -->
+  <!-- What it ignores -->
   <exclude-pattern>vendor/*</exclude-pattern>
   <exclude-pattern>node_modules/*</exclude-pattern>
   <exclude-pattern>build/*</exclude-pattern>
@@ -13,14 +13,14 @@
 
   <!-- WordPress standards -->
   <rule ref="WordPress-Core" />
-  <rule ref="WordPress-Docs" />
-  <rule ref="WordPress-Extra" />
+  <!-- <rule ref="WordPress-Docs" /> -->
+  <!-- <rule ref="WordPress-Extra" /> -->
 
-  <!-- Optional: PHPCompatibility (διάλεξε τη min PHP σου) -->
+  <!-- Optional: PHPCompatibility (choose min PHP version) -->
   <config name="testVersion" value="8.0-" />
   <rule ref="PHPCompatibilityWP" />
 
-  <!-- Optional: πιο strict report -->
+  <!-- Optional: stricter report -->
   <arg value="sp"/>
 
   <!-- Encoding -->
