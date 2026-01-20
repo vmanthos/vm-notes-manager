@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "PHPCS: Lint",
+      "type": "shell",
+      "command": "composer lint",
+      "problemMatcher": []
+    },
+    {
+      "label": "PHPCBF: Fix",
+      "type": "shell",
+      "command": "composer lint:fix",
+      "problemMatcher": []
+    }
+  ]
+}

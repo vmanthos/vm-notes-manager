@@ -1,0 +1,10 @@
+{
+  "php.validate.executablePath": "/usr/bin/php",
+
+  "phpcs.enable": true,
+  "phpcs.standard": "./phpcs.xml.dist",
+  "phpcs.executablePath": "./vendor/bin/phpcs",
+  "phpcs.showSources": true,
+
+  "editor.formatOnSave": false
+}
