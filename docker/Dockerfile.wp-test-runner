@@ -1,0 +1,16 @@
+FROM php:8.2-cli
+
+# System deps + extensions needed by composer/phpunit/WP tests
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git subversion unzip zip ca-certificates curl \
+    default-mysql-client \
+    libzip-dev \
+    libcurl4-openssl-dev \
+    libonig-dev \
+  && docker-php-ext-install mbstring zip curl mysqli pdo_mysql \
+  && rm -rf /var/lib/apt/lists/*
+
+# Composer
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+
+WORKDIR /app

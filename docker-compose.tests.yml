@@ -1,0 +1,46 @@
+services:
+  wp_test_db:
+    image: mariadb:10.11
+    environment:
+      MYSQL_DATABASE: wordpress_test
+      MYSQL_USER: wp
+      MYSQL_PASSWORD: wp
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+    volumes:
+      - wp_test_db_data:/var/lib/mysql
+
+  wp_test_runner:
+    user: "${UID:-1000}:${GID:-1000}"
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.wp-test-runner
+    working_dir: /app
+    depends_on:
+      wp_test_db:
+        condition: service_healthy
+    environment:
+      WP_TEST_DB_HOST: wp_test_db
+      WP_TEST_DB_NAME: wordpress_test
+      WP_TEST_DB_USER: wp
+      WP_TEST_DB_PASS: wp
+      WP_TEST_DB_ROOT_PASS: root
+      WP_CORE_DIR: /tmp/wordpress
+      WP_TESTS_DIR: /tmp/wordpress-tests-lib
+    volumes:
+      - ./:/app:delegated
+      - wp_test_wp_core:/tmp/wordpress
+      - wp_test_wp_tests_lib:/tmp/wordpress-tests-lib
+    command: ["sh", "-c", "tail -f /dev/null"]
+    restart: unless-stopped
+
+volumes:
+  wp_test_db_data:
+  wp_test_wp_core:
+  wp_test_wp_tests_lib:
