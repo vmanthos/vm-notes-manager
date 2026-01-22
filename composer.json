@@ -21,7 +21,8 @@
         "phpcompatibility/php-compatibility": "^9.3",
         "phpcompatibility/phpcompatibility-wp": "^2.1",
         "phpunit/phpunit": "^9.6",
-        "yoast/phpunit-polyfills": "^3"
+        "yoast/phpunit-polyfills": "^3",
+        "phpstan/phpstan": "^1.11"
     },
     "config": {
         "allow-plugins": {
