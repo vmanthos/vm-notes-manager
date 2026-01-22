@@ -1,17 +1,27 @@
 {
-    "name": "vasilis/vm-notes-manager",
+    "name": "vasilismanthos/vm-notes-manager",
+    "type": "wordpress-plugin",
+    "description": "A simple notes manager plugin for WordPress.",
+    "license": "GPL-2.0-or-later",
     "authors": [
         {
             "name": "Vasilis Manthos",
             "email": "vmanthos@gmail.com"
         }
     ],
+    "autoload": {
+        "psr-4": {
+            "VM_Notes_Manager\\": "includes/"
+        }
+    },
     "require-dev": {
         "squizlabs/php_codesniffer": "*",
         "wp-coding-standards/wpcs": "*",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
         "phpcompatibility/php-compatibility": "^9.3",
-        "phpcompatibility/phpcompatibility-wp": "^2.1"
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "phpunit/phpunit": "^9.6",
+        "yoast/phpunit-polyfills": "^3"
     },
     "config": {
         "allow-plugins": {
@@ -20,6 +30,8 @@
     },
     "scripts": {
     "lint": "vendor/bin/phpcs",
-    "lint:fix": "vendor/bin/phpcbf"
+    "lint:fix": "vendor/bin/phpcbf",
+    "test:install": "bash -lc ./bin/install-wp-tests.sh",
+    "test": "vendor/bin/phpunit"
   }
 }
