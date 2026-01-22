@@ -22,8 +22,8 @@ define( 'VM_NOTES_MANAGER_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VM_NOTES_MANAGER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'VM_NOTES_BASENAME', plugin_basename( __FILE__ ) );
 
-// Include the main plugin class.
-require_once VM_NOTES_MANAGER_PLUGIN_DIR . 'includes/Core/class-plugin.php';
+// Require the Composer autoloader.
+require_once __DIR__ . '/vendor/autoload.php';
 
 // Initialize the plugin.
 $vm_notes_manager = \VM_Notes_Manager\Core\Plugin::get_instance();
